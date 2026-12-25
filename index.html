@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Christmas Question For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f1f1c;
+      --bg-card: #fffaf2;
+      --accent-red: #b8292f;
+      --accent-red-hover: #961e23;
+      --accent-pine: #1f4d3e;
+      --accent-gold: #d4a348;
+      --text-dark: #1e2422;
+      --text-muted: #5b6662;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1d3b32 0%, var(--bg-dark) 75%);
+      color: var(--text-dark);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) translateX(25px) rotate(360deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(212, 163, 72, 0.35),
+        inset 0 0 0 6px rgba(184, 41, 47, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(31, 77, 62, 0.1);
+      color: var(--accent-pine);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+      line-height: 1.2;
+      color: var(--accent-pine);
+      margin-bottom: 14px;
+    }
+
+    .message {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 56px;
+      position: relative;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #yesBtn {
+      background: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(184, 41, 47, 0.3);
+    }
+
+    #yesBtn:hover {
+      background: var(--accent-red-hover);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    #noBtn {
+      background: #ece7de;
+      color: var(--text-dark);
+    }
+
+    .celebration {
+      display: none;
+      animation: popIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .celebration.active {
+      display: block;
+    }
+
+    .question-view.hidden {
+      display: none;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .date-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f5efe4;
+      border: 1px dashed rgba(184, 41, 47, 0.35);
+      text-align: left;
+    }
+
+    .date-box h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      color: var(--accent-red);
+      margin-bottom: 10px;
+    }
+
+    .date-box ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="question-view" id="questionView">
+      <div class="badge">Miles Apart, Close at Heart</div>
+      <h1>Hey [Her Name], will you be my online Christmas date?</h1>
+      <p class="message">
+        Even though we can’t sit by the same tree right now, I’d love to grab a warm drink,
+        hop on a call, and spend a cozy Christmas evening together.
+      </p>
+      <div class="buttons" id="buttonRow">
+        <button id="yesBtn" type="button">Yes, I’d love to!</button>
+        <button id="noBtn" type="button">Not sure yet</button>
+      </div>
+    </div>
+
+    <div class="celebration" id="celebrationView">
+      <div class="badge">Date Locked In</div>
+      <h1>Best Christmas gift ever.</h1>
+      <p class="message">
+        I can’t wait to see your face and spend time together. Here’s what I have in mind for us:
+      </p>
+      <div class="date-box">
+        <h2>Our Cozy Plan</h2>
+        <ul>
+          <li><strong>When:</strong> Tonight at [Time] (let me know if another time works better)</li>
+          <li><strong>Vibe:</strong> Hot cocoa / coffee + a holiday movie or playlist</li>
+          <li><strong>Bonus:</strong> Opening little virtual surprises or sharing favorite memories from this year</li>
+        </ul>
+      </div>
+      <p class="footer-note">Send me a screenshot or text when you’re ready — love, [Your Name]</p>
+    </div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const questionView = document.getElementById('questionView');
+    const celebrationView = document.getElementById('celebrationView');
+
+    const noPhrases = [
+      'Not sure yet',
+      'Are you sure?',
+      'Think about the hot cocoa',
+      'What if we watch your fav movie?',
+      'Okay, try the red button'
+    ];
+
+    let noClickCount = 0;
+    let yesScale = 1;
+
+    function nudgeNoButton() {
+      noClickCount += 1;
+      noBtn.textContent = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
+
+      const maxX = 110;
+      const maxY = 70;
+      const randX = (Math.random() * 2 - 1) * maxX;
+      const randY = (Math.random() * 2 - 1) * maxY;
+
+      noBtn.style.position = 'relative';
+      noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+
+      yesScale = Math.min(yesScale + 0.08, 1.35);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    noBtn.addEventListener('mouseenter', nudgeNoButton);
+    noBtn.addEventListener('click', nudgeNoButton);
+
+    yesBtn.addEventListener('click', () => {
+      questionView.classList.add('hidden');
+      celebrationView.classList.add('active');
+      burstSnow(35);
+    });
+
+    function createSnowflake(size = null, duration = null) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${size ?? (Math.random() * 12 + 10)}px`;
+      flake.style.opacity = `${Math.random() * 0.6 + 0.3}`;
+      const fallDuration = duration ?? (Math.random() * 5 + 6);
+      flake.style.animationDuration = `${fallDuration}s`;
+
+      document.body.appendChild(flake);
+      setTimeout(() => flake.remove(), fallDuration * 1000);
+    }
+
+    function burstSnow(count) {
+      for (let i = 0; i < count; i += 1) {
+        setTimeout(() => createSnowflake(18, 3.5), i * 35);
+      }
+    }
+
+    setInterval(() => createSnowflake(), 280);
+  </script>
+</body>
+</html>
