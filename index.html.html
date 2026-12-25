@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our First Christmas Question 🎄</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg-color: #162922;
+      --bg-deep: #0e1b16;
+      --card-bg: #fffaf0;
+      --primary-red: #c4302b;
+      --primary-red-dark: #a2221e;
+      --pine-green: #1d4637;
+      --accent-gold: #d4af37;
+      --text-dark: #262928;
+      --text-muted: #58615d;
+      --soft-cream: #f7f0e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #213d32 0%, var(--bg-color) 55%, var(--bg-deep) 100%);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 1.25rem 0.9rem;
+    }
+
+    /* Snowfall Animation */
+    .snowflake {
+      position: fixed;
+      top: -16px;
+      color: rgba(255, 255, 255, 0.8);
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) translateX(20px);
+      }
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card-bg);
+      padding: 1.65rem 1.35rem;
+      border-radius: 22px;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(212, 175, 55, 0.35);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      z-index: 10;
+      border: 2.5px solid var(--accent-gold);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 2.2rem 2rem;
+        border-radius: 24px;
+      }
+    }
+
+    /* Step Progress */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-steps {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .step-dot {
+      height: 6px;
+      flex: 1;
+      border-radius: 999px;
+      background: #e4dac5;
+      transition: background-color 0.25s ease;
+    }
+
+    .step-dot.active {
+      background: var(--primary-red);
+    }
+
+    .step-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .distance-badge {
+      display: inline-block;
+      background: #e6f0eb;
+      color: var(--pine-green);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.95rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary-red);
+      font-size: clamp(1.55rem, 5.5vw, 2rem);
+      line-height: 1.22;
+      margin-bottom: 0.7rem;
+    }
+
+    p {
+      font-size: 0.94rem;
+      line-height: 1.58;
+      margin-bottom: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    /* Polaroid Photo Slot */
+    .photo-frame {
+      background: #ffffff;
+      padding: 0.6rem 0.6rem 0.95rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(22, 41, 34, 0.14);
+      border: 1px solid #eadfc8;
+      margin: 0 auto 1.2rem;
+      max-width: 310px;
+      transform: rotate(-1deg);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .photo-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--pine-green);
+      margin-top: 0.55rem;
+    }
+
+    /* Music Bar */
+    .music-bar {
+      background: var(--soft-cream);
+      border: 1px solid #e5d8bc;
+      border-radius: 14px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+    }
+
+    .music-info {
+      text-align: left;
+      line-height: 1.3;
+      min-width: 0;
+    }
+
+    .music-title {
+      font-weight: 600;
+      color: var(--primary-red);
+    }
+
+    .music-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    #music-btn {
+      background: var(--pine-green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #music-btn:hover {
+      background: #143328;
+    }
+
+    /* Questionnaire Controls */
+    .q-block {
+      text-align: left;
+      background: var(--soft-cream);
+      border: 1px solid #eadfc8;
+      border-radius: 14px;
+      padding: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pine-green);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid #d8ccb4;
+      color: var(--text-dark);
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      background: #fdf1f0;
+      border-color: var(--primary-red);
+      color: var(--primary-red);
+      font-weight: 600;
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 74px;
+      resize: vertical;
+      border: 1.5px solid #d8ccb4;
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      background: #fff;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--pine-green);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--pine-green);
+      color: #fff;
+      padding: 0.85rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 70, 55, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .primary-btn:hover {
+      background: #143328;
+      transform: translateY(-1px);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 0.65rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+      position: relative;
+      min-height: 54px;
+      flex-wrap: wrap;
+    }
+
+    #yes-btn {
+      padding: 0.85rem 1.7rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background-color: var(--primary-red);
+      color: white;
+      box-shadow: 0 6px 18px rgba(196, 48, 43, 0.35);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    #yes-btn:hover {
+      transform: scale(1.04);
+      background-color: var(--primary-red-dark);
+    }
+
+    #no-btn {
+      padding: 0.78rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background-color: #e6e2da;
+      color: #555;
+      transition: transform 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Countdown Grid */
+    .countdown-box {
+      background: var(--bg-color);
+      color: #fff;
+      border-radius: 15px;
+      padding: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.55rem;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 0.5rem 0.2rem;
+    }
+
+    .time-num {
+      font-size: 1.25rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    .time-text {
+      font-size: 0.68rem;
+      opacity: 0.82;
+    }
+
+    /* Interactive Activity Picker */
+    .picker-section {
+      text-align: left;
+      background: var(--soft-cream);
+      padding: 1rem;
+      border-radius: 15px;
+      border-left: 4px solid var(--primary-red);
+      margin-bottom: 1rem;
+    }
+
+    .picker-section h3 {
+      font-size: 0.92rem;
+      color: var(--primary-red);
+      margin-bottom: 0.7rem;
+    }
+
+    .category-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .category-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 0.42rem;
+      display: block;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1.5px solid #d6cbb4;
+      color: #333;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+      color: #fff;
+    }
+
+    /* Secret Love Note Box */
+    .secret-box {
+      background: linear-gradient(145deg, #fffdf9, #f9efe0);
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(22, 41, 34, 0.08);
+    }
+
+    .secret-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--pine-green);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .secret-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    #unlock-note-btn {
+      background: var(--primary-red);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(196, 48, 43, 0.28);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    #unlock-note-btn:hover {
+      background: var(--primary-red-dark);
+      transform: translateY(-1px);
+    }
+
+    .secret-letter {
+      display: none;
+      text-align: left;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      border-left: 3px solid var(--accent-gold);
+      margin-top: 0.5rem;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .secret-letter.unlocked {
+      display: block;
+    }
+
+    .secret-letter p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .secret-letter p:last-child {
+      margin-bottom: 0;
+      font-style: normal;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-red);
+      text-align: right;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .summary-box {
+      background: #fff;
+      border: 1.5px dashed var(--primary-red);
+      border-radius: 13px;
+      padding: 0.85rem 0.95rem;
+      text-align: left;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    #copy-btn {
+      width: 100%;
+      background: var(--accent-gold);
+      color: var(--bg-color);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 1.2rem;
+      cursor: pointer;
+    }
+
+    #copy-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    .copy-status {
+      font-size: 0.78rem;
+      color: #1a6b47;
+      font-weight: 600;
+      margin-top: 0.45rem;
+      min-height: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Optional local audio file in the same folder as index.html -->
+  <audio id="bg-music" loop preload="none">
+    <source src="last-christmas.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- STEP 1: Warm-Up Questionnaire -->
+  <div class="card" id="step-1-card">
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+        <span class="step-dot"></span>
+      </div>
+      <span class="step-label">Step 1 of 3</span>
+    </div>
+
+    <div class="distance-badge">🎄 Our First Christmas Together</div>
+    <h1>Hey [Her Name],</h1>
+    <p>
+      Before I ask my real question, take 30 seconds to answer two quick things for our first Christmas together—from <strong>[Your Name]</strong>.
+    </p>
+
+    <!-- Photo Slot: Put us.jpg in the same folder as index.html -->
+    <div class="photo-frame">
+      <img
+        id="couple-photo"
+        src="us.jpg"
+        alt="A favorite photo of us"
+        onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='block';"
+      />
+      <div id="photo-fallback" style="display:none; padding: 1.4rem 0.75rem; background:#f7f0e1; border-radius:10px; font-size:0.82rem; color:#58615d;">
+        📸 Add <strong>us.jpg</strong> next to <code>index.html</code> to show your favorite photo here!
+      </div>
+      <div class="photo-caption">Miles apart, still my favorite view ✨</div>
+    </div>
+
+    <div class="music-bar">
+      <div class="music-info">
+        <div class="music-title">🎵 Last Christmas — Wham!</div>
+        <div class="music-sub" id="music-status">Tap play for holiday vibes</div>
+      </div>
+      <button type="button" id="music-btn">▶ Play</button>
+    </div>
+
+    <div class="q-block">
+      <span class="q-title">1. What’s been your favorite part of us so far?</span>
+      <div class="option-grid" id="q1-options">
+        <button type="button" class="option-btn selected" data-val="Late-night talks & laughing until we’re tired">💬 Late-night talks & laughing until we’re tired</button>
+        <button type="button" class="option-btn" data-val="How safe and natural everything feels with you">🤍 How safe and natural everything feels with you</button>
+        <button type="button" class="option-btn" data-val="Counting down the days till we close the gap">✈️ Counting down the days till we close the gap</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <label class="q-title" for="wish-note">2. One thing you’re hoping we do together soon (or for Christmas):</label>
+      <textarea
+        id="wish-note"
+        class="note-input"
+        placeholder="Write a quick thought or wish for me to read..."
+      ></textarea>
+    </div>
+
+    <button type="button" class="primary-btn" id="to-step-2">Continue to Question 2 →</button>
+  </div>
+
+  <!-- STEP 2: The Main Christmas Date Question -->
+  <div class="card hidden" id="step-2-card">
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+        <span class="step-dot"></span>
+      </div>
+      <span class="step-label">Step 2 of 3</span>
+    </div>
+
+    <div class="distance-badge">📍 Miles apart, together at heart</div>
+    <h1>Will You Be My Christmas Date?</h1>
+    <p>
+      This is our very first Christmas together, and even across the miles I want it to feel warm, unhurried, and completely ours.
+      <br /><br />
+      <strong>Will you go on an online Christmas date with me?</strong>
+    </p>
+
+    <div class="buttons">
+      <button type="button" id="yes-btn">Yes, I’d love to! 🎄</button>
+      <button type="button" id="no-btn">No</button>
+    </div>
+
+    <button type="button" class="back-link" id="back-to-1">← Back to edit my answers</button>
+  </div>
+
+  <!-- STEP 3: Celebration, Countdown, Custom Date Builder & Secret Note -->
+  <div class="card hidden" id="step-3-card">
+    <div class="progress-wrap">
+      <div class="progress-steps">
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+        <span class="step-dot active"></span>
+      </div>
+      <span class="step-label">Locked In</span>
+    </div>
+
+    <h1>Yay! First Christmas Date! ❤️✨</h1>
+    <p>Pick how you want our night to look, unlock your secret note below, and send me your answers:</p>
+
+    <!-- Live Countdown -->
+    <div class="countdown-box">
+      <div class="countdown-label">⏳ Countdown to Our Christmas Date</div>
+      <div class="countdown-grid">
+        <div class="time-unit">
+          <span class="time-num" id="cd-days">00</span>
+          <span class="time-text">Days</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-text">Hours</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-text">Mins</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-text">Secs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Date Activity Picker -->
+    <div class="picker-section" id="activity-picker">
+      <h3>🎄 Build Our First Christmas Date</h3>
+
+      <div class="category-group" data-category="Food">
+        <span class="category-label">1. What are we sipping or snacking on?</span>
+        <div class="chip-list">
+          <button type="button" class="chip active" data-value="Hot Cocoa & Cookies">☕ Hot Cocoa & Cookies</button>
+          <button type="button" class="chip" data-value="Favorite Takeout">🍕 Favorite Takeout</button>
+          <button type="button" class="chip" data-value="Holiday Snacks & Coffee">🍪 Holiday Snacks & Coffee</button>
+        </div>
+      </div>
+
+      <div class="category-group" data-category="Movie">
+        <span class="category-label">2. What are we watching together?</span>
+        <div class="chip-list">
+          <button type="button" class="chip active" data-value="Cozy Holiday Movie">❄️ Cozy Holiday Movie</button>
+          <button type="button" class="chip" data-value="Classic Rom-Com">🎬 Classic Rom-Com</button>
+          <button type="button" class="chip" data-value="You Pick!">✨ You Pick</button>
+        </div>
+      </div>
+
+      <div class="category-group" data-category="Bonus">
+        <span class="category-label">3. Extra Christmas moment?</span>
+        <div class="chip-list">
+          <button type="button" class="chip active" data-value="Opening Little Surprises on Video">🎁 Opening Surprises on Video</button>
+          <button type="button" class="chip" data-value="Share Top Memories From This Year">💌 Top Memories From This Year</button>
+          <button type="button" class="chip" data-value="Holiday Playlist & Deep Talk">🎶 Holiday Playlist & Deep Talk</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secret Love Note (Unlocks After Finishing Questionnaire) -->
+    <div class="secret-box" id="secret-note-box">
+      <div class="secret-header">💌 Sealed Note For Your Eyes Only</div>
+      <p class="secret-hint" id="secret-hint">
+        You made it to the end of our Christmas questionnaire—tap below to open what I wrote for you.
+      </p>
+      <button type="button" id="unlock-note-btn">🔓 Unlock Secret Love Note</button>
+
+      <div class="secret-letter" id="secret-letter">
+        <p>
+          “Hey [Her Name], out of every holiday I’ve ever known, getting to celebrate our very first Christmas together—even from miles away—means the world to me. You make the distance feel worth every second, and I can’t wait for the day we don’t need a screen between us.”
+        </p>
+        <p>— Always yours, [Your Name] ❤️</p>
+      </div>
+    </div>
+
+    <div class="summary-box" id="date-summary"></div>
+
+    <button type="button" id="copy-btn">📋 Copy My Answers & Date Plan</button>
+    <div class="copy-status" id="copy-status"></div>
+  </div>
+
+  <script>
+    // 1. Snowfall Generator
+    function createSnowflake() {
+      const snowflake = document.createElement('div');
+      snowflake.className = 'snowflake';
+      snowflake.textContent = '❄';
+      snowflake.style.left = `${Math.random() * 96}vw`;
+      const duration = Math.random() * 3.5 + 4;
+      snowflake.style.animationDuration = `${duration}s`;
+      snowflake.style.fontSize = `${Math.random() * 10 + 11}px`;
+      document.body.appendChild(snowflake);
+
+      setTimeout(() => {
+        snowflake.remove();
+      }, duration * 1000 + 200);
+    }
+    setInterval(createSnowflake, 180);
+
+    // 2. Optional Background Audio Toggle
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    const musicStatus = document.getElementById('music-status');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', async () => {
+      if (!isPlaying) {
+        try {
+          await audio.play();
+          isPlaying = true;
+          musicBtn.textContent = '⏸ Pause';
+          musicStatus.textContent = 'Playing Last Christmas — Wham!';
+        } catch {
+          musicStatus.textContent = 'Put last-christmas.mp3 next to index.html to play';
+        }
+      } else {
+        audio.pause();
+        isPlaying = false;
+        musicBtn.textContent = '▶ Play';
+        musicStatus.textContent = 'Paused';
+      }
+    });
+
+    // 3. Step 1 Questionnaire Logic
+    const step1Card = document.getElementById('step-1-card');
+    const step2Card = document.getElementById('step-2-card');
+    const step3Card = document.getElementById('step-3-card');
+    const toStep2Btn = document.getElementById('to-step-2');
+    const backTo1Btn = document.getElementById('back-to-1');
+    const q1Buttons = document.querySelectorAll('#q1-options .option-btn');
+    const wishNoteInput = document.getElementById('wish-note');
+
+    let selectedHighlight = q1Buttons[0].dataset.val;
+    let secretUnlocked = false;
+
+    q1Buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        q1Buttons.forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedHighlight = btn.dataset.val;
+        renderSummary();
+      });
+    });
+
+    wishNoteInput.addEventListener('input', renderSummary);
+
+    toStep2Btn.addEventListener('click', () => {
+      step1Card.classList.add('hidden');
+      step2Card.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backTo1Btn.addEventListener('click', () => {
+      resetNoButton();
+      step2Card.classList.add('hidden');
+      step1Card.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 4. Playful "No" Button Logic (Mobile-Safe Bounds)
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const noTexts = [
+      'Are you sure?',
+      'It’s our 1st Christmas!',
+      'Think about the hot cocoa',
+      'Santa is watching...',
+      'Try the red button!'
+    ];
+    let textIndex = 0;
+
+    function moveButton(e) {
+      if (e && e.cancelable) {
+        e.preventDefault();
+      }
+      const btnWidth = noBtn.offsetWidth || 90;
+      const btnHeight = noBtn.offsetHeight || 42;
+      const pad = 16;
+
+      const maxX = Math.max(pad, window.innerWidth - btnWidth - pad);
+      const maxY = Math.max(pad, window.innerHeight - btnHeight - pad);
+
+      const randomX = Math.floor(Math.random() * (maxX - pad + 1)) + pad;
+      const randomY = Math.floor(Math.random() * (maxY - pad + 1)) + pad;
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.style.zIndex = '50';
+
+      noBtn.textContent = noTexts[textIndex % noTexts.length];
+      textIndex += 1;
+    }
+
+    function resetNoButton() {
+      noBtn.style.position = '';
+      noBtn.style.left = '';
+      noBtn.style.top = '';
+      noBtn.style.zIndex = '';
+      noBtn.textContent = 'No';
+    }
+
+    noBtn.addEventListener('mouseover', moveButton);
+    noBtn.addEventListener('touchstart', moveButton, { passive: false });
+    noBtn.addEventListener('click', moveButton);
+
+    // 5. Live Countdown to Christmas Date
+    function getTargetDate() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, 11, 25, 20, 30, 0);
+      if (now > target) {
+        target = new Date(year + 1, 11, 25, 20, 30, 0);
+      }
+      return target;
+    }
+
+    const targetDate = getTargetDate();
+    let countdownInterval = null;
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = Math.max(0, targetDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // 6. Secret Note Unlock Logic
+    const unlockNoteBtn = document.getElementById('unlock-note-btn');
+    const secretLetter = document.getElementById('secret-letter');
+    const secretHint = document.getElementById('secret-hint');
+
+    unlockNoteBtn.addEventListener('click', () => {
+      secretUnlocked = true;
+      secretLetter.classList.add('unlocked');
+      unlockNoteBtn.classList.add('hidden');
+      secretHint.textContent = 'Unlocked for you ✨';
+      renderSummary();
+    });
+
+    // 7. Interactive Date Activity Picker & Summary
+    const summaryEl = document.getElementById('date-summary');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyStatus = document.getElementById('copy-status');
+
+    function getSelections() {
+      const result = {};
+      document.querySelectorAll('.category-group').forEach((group) => {
+        const cat = group.getAttribute('data-category');
+        const activeChip = group.querySelector('.chip.active');
+        result[cat] = activeChip ? activeChip.getAttribute('data-value') : '';
+      });
+      return result;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderSummary() {
+      const sel = getSelections();
+      const note = wishNoteInput.value.trim();
+      const noteLine = note
+        ? `<br>• <strong>My Wish:</strong> ${escapeHtml(note)}`
+        : '';
+      const secretLine = secretUnlocked
+        ? `<br>• <strong>Secret Note:</strong> Opened & read 💌`
+        : `<br>• <strong>Secret Note:</strong> Sealed until you open it`;
+
+      summaryEl.innerHTML = `
+        <strong>🎄 Our First Christmas Date Plan:</strong><br>
+        • <strong>Favorite Part of Us:</strong> ${escapeHtml(selectedHighlight)}<br>
+        • <strong>Sip / Snack:</strong> ${escapeHtml(sel.Food)}<br>
+        • <strong>Watch Party:</strong> ${escapeHtml(sel.Movie)}<br>
+        • <strong>Extra Moment:</strong> ${escapeHtml(sel.Bonus)}${noteLine}${secretLine}
+      `;
+    }
+
+    document.querySelectorAll('.chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const group = chip.closest('.chip-list');
+        group.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        copyStatus.textContent = '';
+        renderSummary();
+      });
+    });
+
+    function buildPlainSummary() {
+      const sel = getSelections();
+      const note = wishNoteInput.value.trim();
+      const lines = [
+        'I said YES to our first Christmas date! 🎄❤️',
+        `• Favorite part of us: ${selectedHighlight}`,
+        `• Sip / Snack: ${sel.Food}`,
+        `• Watch party: ${sel.Movie}`,
+        `• Extra moment: ${sel.Bonus}`
+      ];
+      if (note) {
+        lines.push(`• My wish: ${note}`);
+      }
+      if (secretUnlocked) {
+        lines.push('• Secret note: Unlocked & read 💌');
+      }
+      return lines.join('\n');
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const textToCopy = buildPlainSummary();
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copyStatus.textContent = 'Copied! Paste it into our chat to lock it in.';
+      } catch {
+        copyStatus.textContent = 'Select or screenshot the box above to send it!';
+      }
+    });
+
+    renderSummary();
+
+    // 8. "Yes" Button Reveal + Start Countdown
+    yesBtn.addEventListener('click', () => {
+      resetNoButton();
+      step2Card.classList.add('hidden');
+      step3Card.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateCountdown();
+      if (!countdownInterval) {
+        countdownInterval = setInterval(updateCountdown, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
